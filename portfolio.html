@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahith Kumar P — Portfolio</title>
+<meta name="description" content="Personal portfolio of Mahith Kumar P — B.Tech CSE student.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-alt:#F6F7FB;
+    --ink:#1E2430;
+    --ink-soft:#636B78;
+    --line:#E6E8F0;
+    --primary:#4C5FD6;
+    --primary-dark:#3B4BC0;
+    --primary-soft:#EEF0FD;
+    --radius:14px;
+    --maxw:1040px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.65;
+  }
+  h1,h2,h3{font-family:'Poppins',sans-serif; margin:0;}
+  a{color:inherit;}
+  section{scroll-margin-top:78px;}
+  :focus-visible{outline:2px solid var(--primary); outline-offset:3px; border-radius:4px;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+
+  /* ---------- navbar ---------- */
+  .navbar{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(255,255,255,.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw); margin:0 auto; padding:0 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    height:66px;
+  }
+  .logo{font-family:'Poppins',sans-serif; font-weight:700; font-size:18px; color:var(--primary);}
+  .nav-links{display:flex; gap:8px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    text-decoration:none; color:var(--ink-soft); font-weight:500; font-size:15px;
+    padding:10px 14px; border-radius:8px; transition:background .15s ease, color .15s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{background:var(--primary-soft); color:var(--primary);}
+  .menu-btn{
+    display:none; background:none; border:1px solid var(--line); border-radius:8px;
+    width:40px; height:40px; cursor:pointer; font-size:18px;
+  }
+  @media(max-width:760px){
+    .nav-links{
+      display:none; position:absolute; top:66px; left:0; right:0;
+      background:#fff; flex-direction:column; padding:10px 24px 18px;
+      border-bottom:1px solid var(--line);
+    }
+    .nav-links.open{display:flex;}
+    .menu-btn{display:block;}
+  }
+
+  main{padding-top:66px;}
+
+  .eyebrow{
+    color:var(--primary); font-weight:600; font-size:13px;
+    letter-spacing:.06em; text-transform:uppercase; margin-bottom:8px;
+  }
+  .section-title{font-size:clamp(24px,3.4vw,32px); font-weight:700; margin-bottom:36px;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:130px 0 80px;}
+  .hero-inner{display:flex; flex-direction:column; align-items:flex-start; gap:18px;}
+  .avatar{
+    width:88px; height:88px; border-radius:50%;
+    background:var(--primary-soft); color:var(--primary);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif; font-weight:700; font-size:28px;
+    margin-bottom:8px;
+  }
+  h1.hero-title{font-size:clamp(30px,5.2vw,46px); font-weight:800; letter-spacing:-0.02em;}
+  .hero-sub{font-size:18px; color:var(--ink-soft); max-width:560px;}
+  .hero-actions{display:flex; gap:14px; margin-top:8px; flex-wrap:wrap;}
+  .btn{
+    font-weight:600; font-size:15px; padding:13px 24px; border-radius:10px;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--primary); color:#fff; box-shadow:0 8px 20px rgba(76,95,214,.25);}
+  .btn-ghost{background:#fff; color:var(--ink); border:1px solid var(--line);}
+
+  .alt{background:var(--bg-alt);}
+  .py{padding:70px 0;}
+
+  /* ---------- personal details ---------- */
+  .info-card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    padding:8px; max-width:620px;
+  }
+  .info-row{
+    display:flex; justify-content:space-between; gap:20px;
+    padding:16px 20px; border-bottom:1px solid var(--line);
+  }
+  .info-row:last-child{border-bottom:none;}
+  .info-label{color:var(--ink-soft); font-size:14.5px;}
+  .info-value{font-weight:600; font-size:15px; text-align:right;}
+
+  /* ---------- education timeline ---------- */
+  .timeline{display:flex; flex-direction:column; gap:0; max-width:680px;}
+  .tl-item{position:relative; padding-left:34px; padding-bottom:34px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:""; position:absolute; left:6px; top:6px; width:11px; height:11px;
+    border-radius:50%; background:var(--primary);
+  }
+  .tl-item::after{
+    content:""; position:absolute; left:11px; top:20px; bottom:0; width:2px;
+    background:var(--line);
+  }
+  .tl-item:last-child::after{display:none;}
+  .tl-tag{
+    display:inline-block; font-size:12px; font-weight:600; color:var(--primary);
+    background:var(--primary-soft); padding:3px 10px; border-radius:20px; margin-bottom:8px;
+  }
+  .tl-title{font-size:17px; font-weight:700; margin-bottom:4px;}
+  .tl-sub{color:var(--ink-soft); font-size:14.5px;}
+
+  /* ---------- skills ---------- */
+  .skill-group{margin-bottom:22px;}
+  .skill-group h3{font-size:15px; color:var(--ink-soft); font-weight:600; margin-bottom:12px;}
+  .chips{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    background:#fff; border:1px solid var(--line); padding:9px 16px;
+    border-radius:9px; font-weight:500; font-size:14.5px;
+  }
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; max-width:760px;}
+  .contact-card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; display:flex; flex-direction:column; gap:6px;
+    text-decoration:none; color:var(--ink); transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .contact-card:hover{box-shadow:0 10px 26px rgba(30,36,48,.08); transform:translateY(-2px);}
+  .contact-label{font-size:12.5px; color:var(--ink-soft); font-weight:600; text-transform:uppercase; letter-spacing:.04em;}
+  .contact-value{font-size:15.5px; font-weight:600; word-break:break-word;}
+
+  footer{border-top:1px solid var(--line); padding:22px 0; text-align:center;}
+  footer p{color:var(--ink-soft); font-size:13.5px; margin:0;}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="nav-inner">
+    <div class="logo">Mahith Kumar P</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#personal">Personal Details</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- HOME -->
+  <section id="home" class="hero">
+    <div class="wrap hero-inner">
+      <div class="avatar">MK</div>
+      <h1 class="hero-title">Mahith Kumar P</h1>
+      <p class="hero-sub">B.Tech Computer Science &amp; Engineering student at Presidency University, building a foundation in web development and programming.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Contact Me</a>
+        <a class="btn btn-ghost" href="#education">View Education</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL DETAILS -->
+  <section id="personal" class="alt py">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h2 class="section-title">Personal Details</h2>
+      <div class="info-card">
+        <div class="info-row"><span class="info-label">Name</span><span class="info-value">Mahith Kumar P</span></div>
+        <div class="info-row"><span class="info-label">Father's Name</span><span class="info-value">Malli Karjuna P</span></div>
+        <div class="info-row"><span class="info-label">Mother's Name</span><span class="info-value">Adi Lakshmi P</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="py">
+    <div class="wrap">
+      <p class="eyebrow">Academics</p>
+      <h2 class="section-title">Education</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-tag">Current</span>
+          <div class="tl-title">B.Tech, Computer Science &amp; Engineering</div>
+          <div class="tl-sub">Presidency University</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-tag">Pre-University</span>
+          <div class="tl-title">Pre-University College</div>
+          <div class="tl-sub">Dr. NSAM Pre-University College</div>
+        </div>
+        <div class="tl-item">
+          <span class="tl-tag">Schooling</span>
+          <div class="tl-title">Schooling</div>
+          <div class="tl-sub">Jana Jyothi Educational Institution</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="alt py">
+    <div class="wrap">
+      <p class="eyebrow">Capabilities</p>
+      <h2 class="section-title">Skills</h2>
+
+      <div class="skill-group">
+        <h3>Web</h3>
+        <div class="chips">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h3>Programming Languages</h3>
+        <div class="chips">
+          <span class="chip">C</span>
+          <span class="chip">C++</span>
+          <span class="chip">Python</span>
+          <span class="chip">Java (basic)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py">
+    <div class="wrap">
+      <p class="eyebrow">Get in touch</p>
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:mahithkumarp12@gmail.com">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">mahithkumarp12@gmail.com</span>
+        </a>
+        <a class="contact-card" href="tel:+917975961XXX">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">+91 7975961XXX</span>
+        </a>
+        <a class="contact-card" href="https://linkedin.com/in/mahith-kumap-p" target="_blank" rel="noopener">
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-value">linkedin.com/in/mahith-kumap-p</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Mahith Kumar P</p>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => navLinks.classList.remove('open'))
+  );
+
+  const sections = document.querySelectorAll('main section');
+  const links = document.querySelectorAll('.nav-links a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => spy.observe(s));
+</script>
+
+</body>
+</html>
